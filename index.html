@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stone, Paper & Scissors</title>
+
+    <script>
+        function play(playerChoice) {
+            // 1 = Stone, 2 = Paper, 3 = Scissors
+            let pcChoice = Math.floor(Math.random() * 3) + 1
+
+            let playerText = optionToText(playerChoice)
+            let pcText = optionToText(pcChoice)
+
+            let result = ""
+
+            if (playerChoice === pcChoice) {
+                result = "It's a tie 🤝"
+            } else if (
+                (playerChoice === 1 && pcChoice === 3) ||
+                (playerChoice === 2 && pcChoice === 1) ||
+                (playerChoice === 3 && pcChoice === 2)
+            ) {
+                result = "You win! 🎉"
+            } else {
+                result = "PC wins 💻"
+            }
+
+            document.getElementById("result").innerHTML =
+                "<p><strong>You chose:</strong> " + playerText + "</p>" +
+                "<p><strong>PC chose:</strong> " + pcText + "</p>" +
+                "<h3>" + result + "</h3>"
+        }
+
+        function optionToText(option) {
+            if (option === 1) return "Stone 🪨"
+            if (option === 2) return "Paper 📄"
+            if (option === 3) return "Scissors ✂️"
+        }
+    </script>
+</head>
+
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+    <h1>Stone 🪨 Paper 📄 Scissors ✂️</h1>
+
+    <p>Choose an option:</p>
+
+    <button onclick="play(1)">Stone</button>
+    <button onclick="play(2)">Paper</button>
+    <button onclick="play(3)">Scissors</button>
+
+    <div id="result" style="margin-top: 30px;"></div>
+
+</body>
+</html>
